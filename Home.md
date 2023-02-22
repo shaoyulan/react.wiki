@@ -28,6 +28,7 @@ const App: React.FC = () => {
   const [num, setNum] = useState(0)
 
   function btnClickHandler() {
+    // 執行setNum後就會觸發重新渲染
     setNum(num + 1)
   }
 
@@ -37,3 +38,15 @@ const App: React.FC = () => {
   </>
 }
 ```
+
+## 使用useEffect來監聽特定資料
+```typescript
+ const [score, setScore] = useState(0)
+
+  useEffect(() => {
+    // 至少會執行一次
+    const currentScore = getCurrentScore() + getScoreByBoardName(boardName)
+    setScore(currentScore)
+  }, [ /*當放在這裡的變數發生改動時，就執行*/ ])
+```
+
