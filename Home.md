@@ -50,3 +50,16 @@ const App: React.FC = () => {
   }, [ /*當放在這裡的變數發生改動時，就執行*/ ])
 ```
 
+## 使用useState的set函式有2種寫法
+```typescript
+const [counter, setCounter] = useState(0);
+
+// 傳入function
+setCounter(function(prev: number){
+   // 回傳新的值
+   return prev + 1
+});
+
+// 傳入新的值
+setCounter(counter + 1)
+```
