@@ -63,3 +63,21 @@ setCounter(function(prev: number){
 // 傳入新的值
 setCounter(counter + 1)
 ```
+
+## 生命週期寫法只存在於Class component
+```typescript
+class ScoreBoardB extends React.Component<BProps, BState> {
+  // 組件被安裝時 (這種寫法只有class有)
+  componentDidMount() {
+    // this.setState({
+    //   totalScore: getCurrentScore() + getScoreByBoardName('boardB')
+    // })
+  }
+}
+```
+
+## useState需要避免造成無窮迴圈
+```typescript
+import React, { useEffect, useState } from 'react' 
+const [text, setText] = useState('偶數')
+```
