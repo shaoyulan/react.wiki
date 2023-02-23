@@ -89,3 +89,29 @@ const App: React.FC = () => {
 }
 
 ```
+
+## 元件下次渲染之前要執行的邏輯，可透過在useEffect返回function來達成
+```typescript
+const App: React.FC = () => {
+
+  const [counter, setCounter] = useState(0)
+
+  useEffect(() => {
+    interval = setInterval(() => {
+      num++
+      console.log(num)
+    }, 1000)
+    
+    // 這裡返回的函式，會在元件下次選染前先執行
+    return () => {
+      // TODO del
+      console.log('pre re-render')
+      if (interval !== null) {
+        clearInterval(interval)
+        num = 0
+      }
+    }
+  }, [counter])
+
+}
+```
