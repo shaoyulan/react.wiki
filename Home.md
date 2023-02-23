@@ -79,5 +79,13 @@ class ScoreBoardB extends React.Component<BProps, BState> {
 ## useState需要避免造成無窮迴圈
 ```typescript
 import React, { useEffect, useState } from 'react' 
-const [text, setText] = useState('偶數')
+
+const App: React.FC = () => {
+
+   const [text, setText] = useState('偶數')
+   
+   // setText 會讓本元件重新喧染，導致setText再次執行，然後又重新渲染，造成迴圈
+   setText("xxx")
+}
+
 ```
